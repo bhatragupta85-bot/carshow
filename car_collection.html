@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Garage — A Private Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1210;
+    --surface:#171c18;
+    --surface-2:#1f251f;
+    --text:#ede8db;
+    --text-dim:#918f80;
+    --brass:#c9a24b;
+    --racing-red:#8b3230;
+    --line:#2b322b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Work Sans',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.18;
+  }
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6vw;
+    background:linear-gradient(to bottom, rgba(14,18,16,0.92), rgba(14,18,16,0));
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:0.12em;
+  }
+  .brand-mark{
+    width:28px;height:28px;
+    border:1.5px solid var(--brass);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--brass); font-size:12px;
+  }
+  nav ul{list-style:none;display:flex;gap:34px;}
+  nav a{
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--text-dim); transition:color .25s ease;
+  }
+  nav a:hover, nav a:focus-visible{color:var(--brass);}
+  nav a:focus-visible{outline:1px solid var(--brass); outline-offset:4px;}
+
+  .hero{
+    position:relative; z-index:1;
+    min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 6vw;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+    letter-spacing:0.3em; text-transform:uppercase; color:var(--brass);
+    margin-bottom:22px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--brass);}
+  h1.hero-title{
+    font-size:clamp(56px, 10vw, 148px);
+    line-height:0.92;
+    text-transform:uppercase;
+    font-family:'Bebas Neue',sans-serif;
+  }
+  h1.hero-title em{
+    font-style:normal; color:var(--racing-red);
+  }
+  .hero-sub{
+    max-width:520px; margin-top:26px;
+    color:var(--text-dim); font-size:16px;
+  }
+  .hero-foot{
+    margin-top:56px;
+    display:flex; gap:56px; flex-wrap:wrap;
+  }
+  .hero-stat .num{
+    font-family:'JetBrains Mono',monospace; font-size:34px; color:var(--brass);
+    font-variant-numeric:tabular-nums;
+  }
+  .hero-stat .label{
+    font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-dim);
+    margin-top:4px;
+  }
+
+  .roadster{
+    position:absolute; right:4vw; bottom:8vh; width:min(46vw,560px);
+    opacity:0.9;
+  }
+  .roadster path{
+    fill:none; stroke:var(--brass); stroke-width:1.4;
+    stroke-dasharray:1400; stroke-dashoffset:1400;
+    animation:draw 2.6s ease forwards 0.4s;
+  }
+  .roadster path.fillbody{
+    fill:var(--surface-2); stroke:var(--text-dim); stroke-width:1;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion:reduce){
+    .roadster path{animation:none; stroke-dashoffset:0;}
+  }
+
+  .scroll-cue{
+    position:absolute; bottom:34px; left:6vw;
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dim);
+    letter-spacing:0.2em; text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue .bar{width:1px;height:28px;background:var(--line);position:relative;overflow:hidden;}
+  .scroll-cue .bar::after{
+    content:"";position:absolute;top:-28px;left:0;width:100%;height:28px;background:var(--brass);
+    animation:slide 1.8s ease-in-out infinite;
+  }
+  @keyframes slide{50%{top:28px;}100%{top:28px;}}
+
+  section{position:relative; z-index:1; padding:120px 6vw;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:64px; flex-wrap:wrap; gap:20px;
+    border-bottom:1px solid var(--line); padding-bottom:24px;
+  }
+  .section-head h2{
+    font-family:'Bebas Neue',sans-serif; font-size:clamp(36px,5vw,64px);
+    text-transform:uppercase;
+  }
+  .section-head p{color:var(--text-dim); max-width:360px; font-size:14px;}
+  .plate-count{
+    font-family:'JetBrains Mono',monospace; color:var(--brass); font-size:13px;
+    letter-spacing:0.1em;
+  }
+
+  .garage-grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+    gap:28px;
+  }
+  .car-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:26px 24px 22px;
+    position:relative;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .car-card:hover{transform:translateY(-4px); border-color:var(--brass);}
+  .car-card::before{
+    content:"";
+    position:absolute; top:14px; right:14px; width:6px; height:6px;
+    border-radius:50%; background:var(--line);
+  }
+  .car-card:hover::before{background:var(--racing-red);}
+  .plate-number{
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--brass);
+    letter-spacing:0.14em; border:1px solid var(--line); display:inline-block;
+    padding:3px 8px; margin-bottom:18px;
+  }
+  .car-card h3{
+    font-family:'Bebas Neue',sans-serif; font-size:30px; text-transform:uppercase;
+    line-height:1.05; margin-bottom:6px;
+  }
+  .car-card .year{color:var(--text-dim); font-size:13px; margin-bottom:16px;}
+  .spec-row{
+    display:flex; justify-content:space-between;
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+    padding:7px 0; border-top:1px dashed var(--line);
+    color:var(--text-dim);
+  }
+  .spec-row span:last-child{color:var(--text); font-variant-numeric:tabular-nums;}
+  .car-note{
+    margin-top:16px; font-size:13px; color:var(--text-dim); font-style:italic;
+  }
+
+  .numbers{
+    background:var(--surface);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:80px 6vw;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:40px;
+  }
+  .odometer{
+    font-family:'JetBrains Mono',monospace; font-size:clamp(34px,5vw,56px);
+    color:var(--brass); font-variant-numeric:tabular-nums;
+    background:var(--bg); border:1px solid var(--line);
+    padding:14px 10px; text-align:center; letter-spacing:0.06em;
+  }
+  .numbers .label{
+    margin-top:12px; text-align:center; font-size:11px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--text-dim);
+  }
+
+  footer{
+    padding:70px 6vw 40px; position:relative; z-index:1;
+    display:flex; justify-content:space-between; align-items:flex-end;
+    flex-wrap:wrap; gap:24px;
+    border-top:1px solid var(--line);
+  }
+  footer .plate{
+    font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--text-dim);
+    border:1px solid var(--line); padding:10px 16px; letter-spacing:0.1em;
+  }
+  footer .small{font-size:12px; color:var(--text-dim);}
+
+  @media (max-width:720px){
+    nav{display:none;}
+    .hero-foot{gap:32px;}
+    .roadster{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header>
+  <div class="brand">
+    <span class="brand-mark">GB</span>
+    THE&nbsp;GARAGE
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#garage">Collection</a></li>
+      <li><a href="#numbers">By the Numbers</a></li>
+      <li><a href="#contact">Visit</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Private Collection — Est. 2003</div>
+  <h1 class="hero-title">Seven<br>Machines,<br><em>One</em> Obsession.</h1>
+  <p class="hero-sub">Every car here was bought to be driven, not just displayed. Twenty-two years of hunting, restoring, and putting real miles on machines built before spreadsheets designed them.</p>
+
+  <div class="hero-foot">
+    <div class="hero-stat">
+      <div class="num">07</div>
+      <div class="label">Cars in the fleet</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">1959–1989</div>
+      <div class="label">Model years spanned</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">118K</div>
+      <div class="label">Miles driven since restoration</div>
+    </div>
+  </div>
+
+  <svg class="roadster" viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path class="fillbody" d="M40 190 C 60 130, 140 90, 220 90 L 340 90 C 400 90, 430 60, 480 60 L 520 60 C 545 60, 565 90, 565 120 L 565 175 C 565 190, 550 195, 535 195 L 495 195 C 495 165, 470 145, 440 145 C 410 145, 385 165, 385 195 L 210 195 C 210 165, 185 145, 155 145 C 125 145, 100 165, 100 195 L 60 195 C 48 195, 40 192, 40 190 Z"/>
+    <path d="M480 60 L 460 95 L 340 95" />
+    <path d="M220 90 C 230 110, 260 118, 300 118" />
+    <circle class="fillbody" cx="155" cy="195" r="32" />
+    <circle class="fillbody" cx="440" cy="195" r="32" />
+    <circle cx="155" cy="195" r="13" />
+    <circle cx="440" cy="195" r="13" />
+  </svg>
+
+  <div class="scroll-cue"><div class="bar"></div> Scroll the collection</div>
+</section>
+
+<section id="garage">
+  <div class="section-head">
+    <div>
+      <h2>The Garage</h2>
+      <p>Seven bays, seven eras of engineering philosophy.</p>
+    </div>
+    <div class="plate-count mono">CATALOG NO. 001–007</div>
+  </div>
+
+  <div class="garage-grid">
+
+    <div class="car-card">
+      <div class="plate-number">BAY · 01</div>
+      <h3>Shelby GT500</h3>
+      <div class="year">1967 · Ford</div>
+      <div class="spec-row"><span>Engine</span><span>7.0L V8</span></div>
+      <div class="spec-row"><span>Power</span><span>355 hp</span></div>
+      <div class="spec-row"><span>0–60 mph</span><span>6.5 s</span></div>
+      <div class="spec-row"><span>Odometer</span><span>41,220 mi</span></div>
+      <p class="car-note">Bought running, barely. Rebuilt the top end over one long winter.</p>
+    </div>
+
+    <div class="car-card">
+      <div class="plate-number">BAY · 02</div>
+      <h3>E-Type Series 1</h3>
+      <div class="year">1963 · Jaguar</div>
+      <div class="spec-row"><span>Engine</span><span>3.8L I6</span></div>
+      <div class="spec-row"><span>Power</span><span>265 hp</span></div>
+      <div class="spec-row"><span>0–60 mph</span><span>6.9 s</span></div>
+      <div class="spec-row"><span>Odometer</span><span>58,904 mi</span></div>
+      <p class="car-note">Still wears its original Opalescent Silver, faded exactly right.</p>
+    </div>
+
+    <div class="car-card">
+      <div class="plate-number">BAY · 03</div>
+      <h3>911S Targa</h3>
+      <div class="year">1970 · Porsche</div>
+      <div class="spec-row"><span>Engine</span><span>2.2L Flat-6</span></div>
+      <div class="spec-row"><span>Power</span><span>180 hp</span></div>
+      <div class="spec-row"><span>0–60 mph</span><span>7.0 s</span></div>
+      <div class="spec-row"><span>Odometer</span><span>74,310 mi</span></div>
+      <p class="car-note">The daily. Every scratch on the sill has a story attached.</p>
+    </div>
+
+    <div class="car-card">
+      <div class="plate-number">BAY · 04</div>
+      <h3>Corvette Sting Ray</h3>
+      <div class="year">1959 · Chevrolet</div>
+      <div class="spec-row"><span>Engine</span><span>4.6L V8</span></div>
+      <div class="spec-row"><span>Power</span><span>245 hp</span></div>
+      <div class="spec-row"><span>0–60 mph</span><span>8.1 s</span></div>
+      <div class="spec-row"><span>Odometer</span><span>29,880 mi</span></div>
+      <p class="car-note">Oldest in the fleet. Three owners before us, two of them family.</p>
+    </div>
+
+    <div class="car-card">
+      <div class="plate-number">BAY · 05</div>
+      <h3>Countach LP400</h3>
+      <div class="year">1974 · Lamborghini</div>
+      <div class="spec-row"><span>Engine</span><span>4.0L V12</span></div>
+      <div class="spec-row"><span>Power</span><span>375 hp</span></div>
+      <div class="spec-row"><span>0–60 mph</span><span>5.6 s</span></div>
+      <div class="spec-row"><span>Odometer</span><span>18,455 mi</span></div>
+      <p class="car-note">Loudest thing in the building. Neighbors know when it starts.</p>
+    </div>
+
+    <div class="car-card">
+      <div class="plate-number">BAY · 06</div>
+      <h3>Mustang Fastback</h3>
+      <div class="year">1965 · Ford</div>
+      <div class="spec-row"><span>Engine</span><span>4.7L V8</span></div>
+      <div class="spec-row"><span>Power</span><span>225 hp</span></div>
+      <div class="spec-row"><span>0–60 mph</span><span>8.0 s</span></div>
+      <div class="spec-row"><span>Odometer</span><span>63,102 mi</span></div>
+      <p class="car-note">First car in the collection. Everything else was bought to keep it company.</p>
+    </div>
+
+    <div class="car-card">
+      <div class="plate-number">BAY · 07</div>
+      <h3>930 Turbo</h3>
+      <div class="year">1989 · Porsche</div>
+      <div class="spec-row"><span>Engine</span><span>3.3L Turbo Flat-6</span></div>
+      <div class="spec-row"><span>Power</span><span>296 hp</span></div>
+      <div class="spec-row"><span>0–60 mph</span><span>5.0 s</span></div>
+      <div class="spec-row"><span>Odometer</span><span>52,006 mi</span></div>
+      <p class="car-note">The one that taught everyone here to respect turbo lag.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="numbers" class="numbers">
+  <div>
+    <div class="odometer">2,241</div>
+    <div class="label">Combined horsepower</div>
+  </div>
+  <div>
+    <div class="odometer">30 YR</div>
+    <div class="label">Widest year gap, bay to bay</div>
+  </div>
+  <div>
+    <div class="odometer">6</div>
+    <div class="label">Full restorations completed</div>
+  </div>
+  <div>
+    <div class="odometer">118,442</div>
+    <div class="label">Total miles logged</div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div>
+    <div class="plate">VISITS BY APPOINTMENT ONLY</div>
+    <p class="small" style="margin-top:14px;">The Garage · a private collection, not a dealership. No cars are for sale.</p>
+  </div>
+  <p class="small">&copy; 2026 The Garage Collection</p>
+</footer>
+
+</body>
+</html>
